@@ -1136,7 +1136,7 @@ function answer(btn, origIndex, item){
   const after = document.getElementById("after");
   const last = idx === DATA.length - 1;
   after.innerHTML = `
-    <div class="explain"><b>${correct ? "إجابة صحيحة" : "الإجابة الصحيحة: " + item.o[item.a]}</b>${item.e}</div>
+    <div class="explain"><b>${correct ? "إجابة صحيحة" : (item.e === item.o[item.a] ? "الإجابة الصحيحة" : "الإجابة الصحيحة: " + item.o[item.a])}</b>${item.e}</div>
     <div class="foot"><button class="btn" id="next">${last ? "اعرض النتيجة" : "السؤال التالي"}</button></div>`;
   const nb = document.getElementById("next");
   nb.addEventListener("click", () => {
