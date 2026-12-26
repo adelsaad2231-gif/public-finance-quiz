@@ -1108,7 +1108,7 @@ function renderQuestion(){
     b.dataset.orig = p.i;
     b.innerHTML = item.o.length > 2
       ? `<span class="mk">${LETTERS[pos]}</span><span class="txt">${p.txt}</span>`
-      : `<span class="txt" style="text-align:center">${p.txt}</span>`;
+      : `<span class="mk" style="display:none"></span><span class="txt" style="text-align:center">${p.txt}</span>`;
     b.addEventListener("click", () => answer(b, p.i, item));
     box.appendChild(b);
   });
@@ -1126,8 +1126,10 @@ function answer(btn, origIndex, item){
   all.forEach(b => {
     b.disabled = true;
     const o = Number(b.dataset.orig);
-    if (o === item.a){ b.classList.add("correct"); b.querySelector(".mk").textContent = "✓"; }
-    else if (o === origIndex){ b.classList.add("wrong"); b.querySelector(".mk").textContent = "✕"; }
+    const mk = b.querySelector(".mk");
+    const setMk = s => { if (mk){ mk.textContent = s; mk.style.display = ""; } };
+    if (o === item.a){ b.classList.add("correct"); setMk("✓"); }
+    else if (o === origIndex){ b.classList.add("wrong"); setMk("✕"); }
     else { b.classList.add("dim"); }
   });
 
