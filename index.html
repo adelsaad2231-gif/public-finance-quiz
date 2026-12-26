@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>اختبار المالية العامة والضرائب</title>
+<style>
+  :root{
+    --bg:#eef2f5;
+    --card:#ffffff;
+    --ink:#16232e;
+    --muted:#5b6b7a;
+    --line:#dde4ea;
+    --accent:#0f766e;
+    --accent-soft:#e6f4f2;
+    --green:#178a4c;
+    --green-bg:#e7f6ee;
+    --green-ink:#0d5a31;
+    --red:#c0392b;
+    --red-bg:#fdeceb;
+    --red-ink:#8c2318;
+    --shadow:0 10px 30px rgba(16,38,54,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    font-size:17px;
+    min-height:100vh;
+    padding:0 0 env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+  header.top{text-align:center;padding:10px 0 16px}
+  header.top h1{font-size:1.45rem;margin:0 0 6px;letter-spacing:0}
+  header.top p{margin:0;color:var(--muted);font-size:.92rem}
+  .card{
+    background:var(--card);border-radius:18px;box-shadow:var(--shadow);
+    padding:18px;margin-bottom:14px;
+  }
+  .btn{
+    display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;
+    font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;
+    background:var(--accent);color:#fff;min-height:54px;
+    transition:transform .08s ease,filter .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+  .btn.soft{background:#eef1f4;color:var(--ink)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .switch{
+    display:flex;align-items:center;gap:12px;justify-content:space-between;
+    background:#f6f8fa;border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;margin:14px 0;cursor:pointer;
+  }
+  .switch span{font-size:.98rem}
+  .switch small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
+  .track{width:52px;height:30px;border-radius:99px;background:#cfd8e0;position:relative;flex:0 0 auto;transition:background .18s}
+  .track::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .switch.on .track{background:var(--accent)}
+  .switch.on .track::after{transform:translateX(-22px)}
+  .bar{height:8px;border-radius:99px;background:#e2e8ee;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0f766e,#20a89b);transition:width .3s ease}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;color:var(--muted);margin-bottom:8px}
+  .meta b{color:var(--ink)}
+  .qtext{font-size:1.12rem;font-weight:600;line-height:1.85;margin:14px 0 16px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;
+    width:100%;text-align:right;font-family:inherit;font-size:1rem;line-height:1.65;
+    background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;
+    padding:13px 14px;min-height:52px;cursor:pointer;transition:border-color .15s,background .15s,transform .08s;
+  }
+  .opt:active{transform:scale(.99)}
+  .opt .mk{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#eef1f4;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;margin-top:1px;
+  }
+  .opt .txt{flex:1 1 auto}
+  .opt.correct{border-color:var(--green);background:var(--green-bg);color:var(--green-ink)}
+  .opt.correct .mk{background:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red-ink)}
+  .opt.wrong .mk{background:var(--red);color:#fff}
+  .opt.dim{opacity:.55}
+  .opt[disabled]{cursor:default}
+  .explain{
+    margin-top:14px;background:#f5f8fa;border:1px solid var(--line);
+    border-right:4px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:.96rem;
+    animation:fade .25s ease;
+  }
+  .explain b{display:block;color:var(--accent);font-size:.84rem;margin-bottom:4px;font-weight:700}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .foot{margin-top:16px}
+  .score-big{font-size:3rem;font-weight:800;line-height:1.1;text-align:center;margin:6px 0 2px}
+  .score-big small{font-size:1.1rem;color:var(--muted);font-weight:600}
+  .verdict{text-align:center;color:var(--muted);margin:0 0 16px;font-size:1rem}
+  .mistakes{margin-top:6px}
+  .mistake{border-top:1px solid var(--line);padding:12px 0}
+  .mistake:first-child{border-top:0}
+  .mistake .mq{font-weight:600;font-size:.97rem;margin-bottom:6px}
+  .mistake .ma{font-size:.9rem;color:var(--muted)}
+  .mistake .ma em{font-style:normal;font-weight:700}
+  .bad{color:var(--red-ink)}
+  .good{color:var(--green-ink)}
+  .note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7}
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f161c;--card:#17222b;--ink:#e8eef3;--muted:#9aacba;--line:#2a3a46;
+      --accent:#2fb6a8;--accent-soft:#123230;
+      --green-bg:#0f2f21;--green-ink:#8ee0b0;--red-bg:#341a18;--red-ink:#ffb4ab;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    .opt{background:#1b2731}
+    .opt .mk{background:#25333f;color:#9aacba}
+    .explain{background:#1b2731}
+    .switch{background:#1b2731}
+    .bar{background:#25333f}
+    .btn.soft{background:#25333f;color:var(--ink)}
+    .btn.ghost{background:transparent}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>اختبار المالية العامة والضرائب</h1>
+    <p>20 سؤالاً اختيار من متعدد — من مذكرة CASPER</p>
+  </header>
+  <main id="app"></main>
+  <p class="note">الأسئلة والإجابات مأخوذة من مذكرة المالية العامة والضرائب (10 صفحات).</p>
+</div>
+
+<script>
+const DATA = [
+  {
+    q: "الحاجات التي لا تعود بالمنفعة على الفرد وحده، بل تعود على المجتمع ككل، ويسعى الشعب والمجتمع لإشباعها مثل الدفاع والعدالة والأمن، هي:",
+    o: ["الحاجات الخاصة", "الحاجات العامة", "الحاجات الضرورية", "جميع ما سبق"],
+    a: 1,
+    e: "الحاجات العامة لا تعود بالمنفعة على الفرد وحده بل على المجتمع ككل، ولهذا يسعى الشعب والمجتمع لإشباعها. أما الحاجات الخاصة فيشبعها الفرد لنفسه ويدفع قيمتها."
+  },
+  {
+    q: "النفقات التي تكون بدون مقابل، وتقتصر على نقل القوة الشرائية بين الأفراد أو الجماعات، هي:",
+    o: ["النفقات الاستثمارية", "النفقات الحقيقية", "النفقات التحويلية", "لا شيء مما سبق"],
+    a: 2,
+    e: "النفقات التحويلية لا تحصل الدولة في مقابلها على سلعة أو خدمة، وإنما تنقل القوة الشرائية بين الأفراد أو الجماعات (مثل الإعانات والمعاشات). أما النفقات الحقيقية فتقابلها سلعة أو خدمة فعلية."
+  },
+  {
+    q: "الفرع الذي يهتم بدراسة وتحليل برامج الحكومة المتعلقة بالإنفاق والجباية وآثارها على تحقيق أهداف المجتمع الاقتصادية والاجتماعية والسياسية، هو:",
+    o: ["الموازنة العامة", "الاقتصاد الكلي", "علم اقتصاديات المالية العامة", "لا شيء مما سبق"],
+    a: 2,
+    e: "علم اقتصاديات المالية العامة هو الفرع الذي يدرس برامج الحكومة في الإنفاق والجباية ويحلل آثارهما على أهداف المجتمع الاقتصادية والاجتماعية والسياسية."
+  },
+  {
+    q: "الميل الحدي للاستهلاك + الميل الحدي للادخار يساوي:",
+    o: ["1", "2", "3", "4"],
+    a: 0,
+    e: "مجموع الميل الحدي للاستهلاك والميل الحدي للادخار يساوي الواحد الصحيح، لأن أي زيادة في الدخل إما تُستهلك أو تُدَّخر."
+  },
+  {
+    q: "مبلغ من النقود يدفعه الفرد جبراً إلى الدولة مقابل ما تقدمه له من منفعة خاصة تؤدي إلى تحقيق منفعة عامة، هذا تعريف:",
+    o: ["الضريبة", "الرسوم", "سداد القرض", "لا شيء مما سبق"],
+    a: 1,
+    e: "هذا تعريف الرسم: يدفعه الفرد جبراً مقابل منفعة خاصة تعود عليه مع تحقيق منفعة عامة. أما الضريبة فمقابل نفع عام فقط."
+  },
+  {
+    q: "من أهم وظائف الدولة توفير خدمات الكهرباء والمياه ووسائل الاتصالات، وهي خدمات لا يفضل القطاع الخاص القيام بها ولا الإقبال على إنتاجها وتمثل سلعاً استراتيجية. هذه السلع تسمى:",
+    o: ["السلع الأساسية", "السلع العامة", "السلع الكمالية", "جميع ما سبق"],
+    a: 1,
+    e: "هذه هي السلع العامة: لا يقبل القطاع الخاص على إنتاجها، وهي سلع استراتيجية تتولى الدولة توفيرها."
+  },
+  {
+    q: "إجمالي المرتب السنوي – (حصة المعاشات + اشتراك صناديق التأمين + اشتراك صناديق العلاج + العلاوات الخاصة) تمثل:",
+    o: ["إجمالي الدخل السنوي", "صافي الدخل السنوي", "الدخل السنوي الكلي", "لا شيء مما سبق"],
+    a: 1,
+    e: "بعد استبعاد حصة المعاشات واشتراكات التأمين والعلاج والعلاوات الخاصة من إجمالي المرتب السنوي يتبقى صافي الدخل السنوي، وهو الأساس الذي تُحسب عليه الضريبة."
+  },
+  {
+    q: "التحويلات غير الإلزامية التي تتلقاها الدولة من وحدات حكومية أو هيئات أو منظمات دولية تسمى:",
+    o: ["المنح", "القروض", "السلف", "جميع ما سبق"],
+    a: 0,
+    e: "المنح تحويلات غير إلزامية تتلقاها الدولة من وحدات حكومية أو هيئات أو منظمات دولية، بخلاف القروض التي تلتزم الدولة بردها."
+  },
+  {
+    q: "تُعد ضريبة القيمة المضافة من:",
+    o: ["الضرائب المباشرة", "الضرائب غير المباشرة", "الضرائب التجارية", "أ، ب معاً"],
+    a: 1,
+    e: "ضريبة القيمة المضافة ضريبة غير مباشرة: تُفرض على السلع والخدمات وتُحصَّل من خلال الأسعار، فينتقل عبؤها إلى المستهلك النهائي."
+  },
+  {
+    q: "السجل الذي يعكس الإيرادات والنفقات التي تم الحصول عليها وإنفاقها خلال عام سابق، أي ما حدث بالفعل خلال العام الماضي، هو:",
+    o: ["الموازنة العامة للدولة", "الميزان التجاري", "الحساب الختامي للدولة", "أ، ج معاً"],
+    a: 2,
+    e: "الحساب الختامي يعكس ما تم تنفيذه فعلاً خلال عام سابق، بينما الموازنة العامة بيان تقديري بما يُتوقع خلال السنة القادمة."
+  },
+  {
+    q: "البيان الذي يتضمن تقديراً لموارد المجتمع من النقد الأجنبي وأوجه استخداماته خلال فترة زمنية مقبلة عادة ما تكون سنة مالية هو:",
+    o: ["الموازنة العامة", "الحساب الختامي", "الموازنة النقدية", "لا شيء مما سبق"],
+    a: 2,
+    e: "الموازنة النقدية تختص بالنقد الأجنبي (موارده وأوجه استخدامه) خلال فترة مقبلة، بينما الموازنة العامة تختص بالنقد المحلي ونشاط الحكومة."
+  },
+  {
+    q: "من خصائص السلع العامة أنها:",
+    o: ["تتسم بعدم الحرمان (الاستبعاد) وعدم التنافس في الاستهلاك", "تتسم بالاستبعاد والتنافس في الاستهلاك", "سلع يقبل القطاع الخاص على إنتاجها", "لا شيء مما سبق"],
+    a: 0,
+    e: "من خصائص السلع العامة عدم الحرمان أو الاستبعاد وعدم التنافس في الاستهلاك: لا يمكن منع فرد من الانتفاع بها، وانتفاع فرد لا يقلل انتفاع الآخرين."
+  },
+  {
+    q: "أي العبارات التالية تصف الموازنة العامة للدولة وصفاً صحيحاً؟",
+    o: ["بيان بكافة الإيرادات العامة والنفقات العامة الفعلية للدولة ككل", "بيان تقديري بكافة الإيرادات العامة والنفقات العامة المتوقعة للدولة ككل", "سجل لما تم تنفيذه فعلاً خلال العام السابق", "بيان بموارد النقد الأجنبي فقط"],
+    a: 1,
+    e: "الموازنة العامة بيان تقديري بأرقام متوقعة لكافة الإيرادات والنفقات العامة للدولة ككل. وصفها بأنها أرقام فعلية خطأ، فالأرقام الفعلية يظهرها الحساب الختامي."
+  },
+  {
+    q: "مبدأ شمول (وعمومية) الموازنة يعني:",
+    o: ["أن تحتوي الموازنة العامة على حصر لكافة أوجه النفقات المتوقعة وكافة الإيرادات المتوقعة", "أن تُعد الموازنة لسنة واحدة", "أن يُخصص كل إيراد لتمويل نفقة معينة", "أن تتساوى الإيرادات المتوقعة مع النفقات المتوقعة"],
+    a: 0,
+    e: "مبدأ الشمول يعني حصر كافة أوجه النفقات المتوقعة وكافة الإيرادات المتوقعة في الموازنة. تساوي الإيرادات والنفقات هو مبدأ التوازن، وعدم تخصيص إيراد لنفقة معينة هو مبدأ الشيوع، والإعداد السنوي هو مبدأ السنوية."
+  },
+  {
+    q: "مبدأ شيوع الموازنة يقصد به:",
+    o: ["عدم تخصيص إيراد ما لتمويل نفقات معينة", "تساوي الإيرادات المتوقعة مع النفقات المتوقعة", "إعداد الموازنة كل سنة", "لا شيء مما سبق"],
+    a: 0,
+    e: "مبدأ الشيوع يعني أن إيرادات الموازنة كلها تدخل خزانة واحدة ولا يُخصص إيراد معين لتمويل نفقة معينة."
+  },
+  {
+    q: "في إطار الفكر الكينزي:",
+    o: ["يجب أن تكون الموازنة متوازنة في كل سنة", "رُفض مبدأ التوازن السنوي، ولا مانع من وجود عجز ودين عام طالما هناك توازن على مدار الدورة الاقتصادية", "لا يجوز اللجوء إلى الاقتراض بأي حال", "الموازنة العامة تخص القطاع الخاص فقط"],
+    a: 1,
+    e: "كينز رفض مبدأ التوازن السنوي؛ فلا مانع من وجود عجز في الموازنة ودين عام طالما تحقق التوازن على مدار الدورة الاقتصادية."
+  },
+  {
+    q: "أي مما يلي يُعد من المبادئ الأساسية للموازنة العامة؟",
+    o: ["مبدأ سنوية الموازنة", "مبدأ السرية", "مبدأ المركزية", "مبدأ التضخم"],
+    a: 0,
+    e: "المبادئ الأساسية للموازنة العامة كما في المذكرة: السنوية، الوحدة، الشمول، التوازن، الشيوع، الواقعية."
+  },
+  {
+    q: "يتم اعتماد الموازنة العامة للدولة من قبل:",
+    o: ["السلطة التنفيذية (وزارة المالية)", "السلطة التشريعية (البرلمان)", "البنك المركزي", "الجهاز المركزي للمحاسبات"],
+    a: 1,
+    e: "مرحلة الإعداد تتولاها الحكومة (وزارة المالية)، أما مرحلة الاعتماد فتتم من قبل السلطة التشريعية (البرلمان) باعتبارها النائب عن الشعب."
+  },
+  {
+    q: "العجز الكلي للموازنة العامة هو:",
+    o: ["نفس العجز النقدي", "العجز النقدي مضافاً إليه صافي حيازة الأصول المالية", "الفرق بين الإيرادات والنفقات الجارية", "لا شيء مما سبق"],
+    a: 1,
+    e: "العجز الكلي = العجز النقدي + صافي حيازة الأصول المالية، أي (متحصلات الإقراض ومبيعات الأصول المالية بدون حصيلة الخصخصة − حيازة الأصول المالية). أما العجز النقدي فيعكس قدرة موارد الدولة (ضرائب ومنح وإيرادات أخرى) على تغطية نفقاتها."
+  },
+  {
+    q: "أي مما يلي ليس من أهداف الموازنة العامة للدولة كما ورد في المذكرة؟",
+    o: ["إيجاد فرص عمل", "رفع معدل النمو الاقتصادي", "خفض معدلات التضخم", "تحديد سعر الصرف الرسمي للعملة"],
+    a: 3,
+    e: "أهداف الموازنة كما وردت: إيجاد فرص عمل، رفع معدل النمو الاقتصادي، تحقيق الاستقرار الاقتصادي، زيادة مستوى الرفاهية، خفض معدلات التضخم، الارتقاء بالخدمات التعليمية والصحية. تحديد سعر الصرف ليس من هذه الأهداف."
+  }
+];
+
+const LETTERS = ["أ", "ب", "ج", "د"];
+const app = document.getElementById("app");
+
+let shuffleOn = true;
+let order = [];       // question indices
+let idx = 0;
+let score = 0;
+let answered = false;
+let log = [];         // {qi, picked, correct}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildOrder(){
+  order = DATA.map((_, i) => i);
+  if (shuffleOn) order = shuffle(order);
+}
+
+function start(){
+  buildOrder();
+  idx = 0; score = 0; log = [];
+  renderQuestion();
+}
+
+function renderStart(){
+  app.innerHTML = `
+    <div class="card">
+      <p style="margin:0 0 10px">اختبار قصير على المذكرة: كل سؤال له إجابة واحدة صحيحة من أربع.
+      اختر الإجابة، وهتعرف فوراً إذا كانت صح ولا غلط، ومعاها سبب الإجابة الصحيحة.</p>
+      <p style="margin:0;color:var(--muted);font-size:.92rem">عدد الأسئلة: <b>${DATA.length}</b> — بدون وقت، خد راحتك.</p>
+      <div class="switch ${shuffleOn ? "on" : ""}" id="sw" role="switch" aria-checked="${shuffleOn}" tabindex="0">
+        <span>ترتيب عشوائي
+          <small>خلط ترتيب الأسئلة والخيارات كل محاولة</small>
+        </span>
+        <i class="track"></i>
+      </div>
+      <button class="btn" id="go">ابدأ الاختبار</button>
+    </div>`;
+  const sw = document.getElementById("sw");
+  const toggle = () => {
+    shuffleOn = !shuffleOn;
+    sw.classList.toggle("on", shuffleOn);
+    sw.setAttribute("aria-checked", String(shuffleOn));
+  };
+  sw.addEventListener("click", toggle);
+  sw.addEventListener("keydown", e => { if(e.key === " " || e.key === "Enter"){ e.preventDefault(); toggle(); }});
+  document.getElementById("go").addEventListener("click", start);
+}
+
+function renderQuestion(){
+  answered = false;
+  const qi = order[idx];
+  const item = DATA[qi];
+  const pairs = item.o.map((txt, i) => ({txt, i}));
+  const shown = shuffleOn ? shuffle(pairs) : pairs;
+
+  const pct = Math.round((idx / DATA.length) * 100);
+
+  app.innerHTML = `
+    <div class="card">
+      <div class="meta">
+        <span>السؤال <b>${idx + 1}</b> من ${DATA.length}</span>
+        <span>صح: <b>${score}</b></span>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <p class="qtext">${item.q}</p>
+      <div class="opts" id="opts"></div>
+      <div id="after"></div>
+    </div>`;
+
+  const box = document.getElementById("opts");
+  shown.forEach((p, pos) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.dataset.orig = p.i;
+    b.innerHTML = `<span class="mk">${LETTERS[pos]}</span><span class="txt">${p.txt}</span>`;
+    b.addEventListener("click", () => answer(b, p.i, item));
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+}
+
+function answer(btn, origIndex, item){
+  if (answered) return;
+  answered = true;
+  const correct = origIndex === item.a;
+  if (correct) score++;
+  log.push({qi: order[idx], picked: origIndex, correct});
+
+  const all = app.querySelectorAll(".opt");
+  all.forEach(b => {
+    b.disabled = true;
+    const o = Number(b.dataset.orig);
+    if (o === item.a){ b.classList.add("correct"); b.querySelector(".mk").textContent = "✓"; }
+    else if (o === origIndex){ b.classList.add("wrong"); b.querySelector(".mk").textContent = "✕"; }
+    else { b.classList.add("dim"); }
+  });
+
+  const after = document.getElementById("after");
+  const last = idx === DATA.length - 1;
+  after.innerHTML = `
+    <div class="explain"><b>${correct ? "إجابة صحيحة" : "الإجابة الصحيحة: " + item.o[item.a]}</b>${item.e}</div>
+    <div class="foot"><button class="btn" id="next">${last ? "اعرض النتيجة" : "السؤال التالي"}</button></div>`;
+  const nb = document.getElementById("next");
+  nb.addEventListener("click", () => {
+    if (last){ renderResult(); }
+    else { idx++; renderQuestion(); }
+  });
+  nb.focus({preventScroll:true});
+  after.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function renderResult(){
+  const total = DATA.length;
+  const pct = Math.round((score / total) * 100);
+  let verdict;
+  if (pct >= 90) verdict = "ممتاز — المادة ثابتة عندك.";
+  else if (pct >= 75) verdict = "كويس جداً. راجع الغلطات اللي تحت وتبقى تمام.";
+  else if (pct >= 50) verdict = "محتاج مراجعة سريعة على الأجزاء اللي غلطت فيها.";
+  else verdict = "راجع المذكرة تاني وجرب الاختبار من جديد.";
+
+  const wrong = log.filter(x => !x.correct);
+  const mistakesHtml = wrong.length ? `
+    <div class="card mistakes">
+      <p style="margin:0 0 4px;font-weight:700">الأسئلة اللي غلطت فيها (${wrong.length})</p>
+      ${wrong.map(w => {
+        const it = DATA[w.qi];
+        return `<div class="mistake">
+          <div class="mq">${it.q}</div>
+          <div class="ma">إجابتك: <em class="bad">${it.o[w.picked]}</em><br>الصح: <em class="good">${it.o[it.a]}</em></div>
+        </div>`;
+      }).join("")}
+    </div>` : "";
+
+  app.innerHTML = `
+    <div class="card">
+      <div class="score-big">${score}<small> / ${total}</small></div>
+      <p class="verdict">${verdict}</p>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <p style="text-align:center;color:var(--muted);font-size:.9rem;margin:10px 0 18px">${pct}% إجابات صحيحة</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn" id="again">جرّب تاني</button>
+        <button class="btn ghost" id="home">رجوع للبداية</button>
+      </div>
+    </div>
+    ${mistakesHtml}`;
+  document.getElementById("again").addEventListener("click", start);
+  document.getElementById("home").addEventListener("click", renderStart);
+  window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+}
+
+renderStart();
+</script>
+</body>
+</html>
